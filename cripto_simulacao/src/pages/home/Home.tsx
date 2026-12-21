@@ -1,8 +1,14 @@
 import { BsSearch } from 'react-icons/bs'
 import styles from './home.module.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useState, type FormEvent } from 'react'
 
 export function Home(){
+
+    const navigate = useNavigate()
+
+    const [input, setInput] = useState("")
+
     const change24h = 10
 
     const changeClass =
@@ -12,12 +18,27 @@ export function Home(){
                 ? styles.tdLoss
                 : styles.tdNeutral
 
+    function handleSubmit(e: FormEvent){
+        e.preventDefault();
+
+        if(input === "") return
+        
+        navigate(`detail/${input}`)
+    }
+
+    function handleMore(e){
+        e.preventDefault();
+        alert("Carregando mais")
+    }
+
     return(
         <main className={styles.container}>
-            <form className={styles.form}>
+            <form className={styles.form} onSubmit={handleSubmit}>
                 <input
                     type="text"
                     placeholder="Digite o nome da moeda..."
+                    value={input}
+                    onChange={(e)=> setInput(e.target.value)}
                 />
                 <button type="submit" aria-label="Pesquisar">
                     <BsSearch size={20} color="#FFFFFF" />
@@ -53,6 +74,9 @@ export function Home(){
                         </tr>
                     </tbody>
                 </table>
+                <button type="button" className={styles.buttonMore} onClick={handleMore}>
+                    Carregar mais
+                </button>
             </div>
         </main>
     )
