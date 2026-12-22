@@ -1,0 +1,102 @@
+.container{
+    max-width: 1080px;
+    margin: 48px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.card{
+    width: 100%;
+    max-width: 540px;
+    padding: 48px 32px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #1b1a21 0%, #141318 100%);
+    border: 1px solid rgba(48, 190, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.code{
+    font-size: 84px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #30beff 0%, #1d7fff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+}
+
+.title{
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.description{
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #a1a1aa;
+    max-width: 380px;
+}
+
+.homeLink{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(48, 190, 255, 0.35);
+    background-color: rgba(48, 190, 255, 0.08);
+    color: #30beff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.homeLink:hover{
+    border-color: #30beff;
+    background-color: #30beff;
+    color: #141318;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(48, 190, 255, 0.25);
+}
+
+.homeLink:active{
+    transform: translateY(0);
+}
+
+@media screen and (max-width: 600px){
+    .container{
+        margin: 28px auto;
+    }
+
+    .card{
+        padding: 36px 20px;
+    }
+
+    .code{
+        font-size: 64px;
+    }
+
+    .title{
+        font-size: 22px;
+    }
+
+    .homeLink{
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -14,7 +14,8 @@ interface CoinProps {
 }
 
 export function Home(){
-
+    
+    const [loading, setLoading] = useState(true)
     const [listaDeMoedas, setListaDeMoedas] = useState<CoinProps[]>([])
 
     useEffect(()=>{ 
@@ -30,6 +31,9 @@ export function Home(){
                 }
             })
             .catch((err)=> console.error("Erro ao buscar moedas:", err))
+            .finally(()=>{
+                setLoading(false)
+            })
         }
 
         buscaDados()
@@ -39,24 +43,27 @@ export function Home(){
 
     const [input, setInput] = useState("")
 
-    const change24h = 10
-
-    const changeClass =
-        change24h > 0
-            ? styles.tdProfit
-            : change24h < 0
-                ? styles.tdLoss
-                : styles.tdNeutral
 
 
-    function formataBr(price: number){
-        const moedaBrl = new Intl.NumberFormat("USD",{
+
+    function formataUSA(price: number){
+        const moedaBrl = new Intl.NumberFormat("en-US",{
             style: "currency",
             currency: "USD"
         }).format(price)
 
         return moedaBrl
     }
+    const formataCompacto = (price: number) =>{
+        const formatado = new Intl.NumberFormat("en-US",{
+            style: "currency",
+            currency: "USD",
+            notation: "compact"
+        }).format(price)
+
+        return formatado
+    }
+
     function handleSubmit(e: FormEvent){
         e.preventDefault();
 
@@ -70,8 +77,19 @@ export function Home(){
         e.preventDefault();
         alert("Carregando mais")
     }
-    
 
+    if(loading){
+        return (
+            <main className={styles.loadingContainer}>
+                <div className={styles.loadingCard} role="status" aria-live="polite">
+                    <span className={styles.spinner} aria-hidden="true" />
+                    <h1 className={styles.loadingTitle}>Carregando moedas...</h1>
+                    <p className={styles.loadingText}>Buscando cotações atualizadas</p>
+                </div>
+            </main>
+        )
+    }
+    
     return(
         <main className={styles.container}>
             <form className={styles.form} onSubmit={handleSubmit}>
@@ -97,26 +115,30 @@ export function Home(){
                             <th scope='col'>Mudança 24h</th>
                         </tr>
                     </thead>
-                   
                     <tbody id='tbody'>
                     {listaDeMoedas.map((item)=>(
                         <tr className={styles.tr} key={item.id}>
                             <td className={styles.tdLabel} data-label="Moeda">
-                                <Link to={"/detail/bitcoin"} className={styles.coinLink}>
+                                <Link to={`detail/${item.id}`} className={styles.coinLink}>
+                                    <img
+                                        src={`https://assets.coincap.io/assets/icons/${item.symbol.toLowerCase()}@2x.png`}
+                                        alt={item.name}
+                                        className={styles.coinLogo}
+                                    />
                                     <span className={styles.coinName}>{item.name}</span>
                                     <span className={styles.coinDivider}>|</span>
                                     <span className={styles.coinSymbol}>{item.symbol}</span>
                                 </Link>
                             </td>
-                            <td className={styles.tdValue} data-label="Valor Mercado">{formataBr(Number(item.marketCapUsd))}</td>
-                            <td className={styles.tdValue} data-label="Preço">{formataBr(Number(item.priceUsd))}</td>
-                            <td className={styles.tdValue} data-label="Volume">{item.volumeUsd24Hr}</td>
-                            <td className={changeClass} data-label="Mudança 24h">
-                                {change24h}%
+                            <td className={styles.tdValue} data-label="Valor Mercado">{formataUSA(Number(item.marketCapUsd))}</td>
+                            <td className={styles.tdValue} data-label="Preço">{formataUSA(Number(item.priceUsd))}</td>
+                            <td className={styles.tdValue} data-label="Volume">{formataCompacto(Number(item.volumeUsd24Hr))}</td>
+                            <td className={Number(item.changePercent24Hr) > 0 ? styles.tdProfit: styles.tdLoss} data-label="Mudança 24h">
+                                {Number(item.changePercent24Hr).toFixed(2).replace(".", ",")}%
                             </td>
                         </tr>
                     ))}
-                    </tbody>
+                    </tbody> 
                 </table>
                 <button type="button" className={styles.buttonMore} onClick={handleMore}>
                     Carregar mais
