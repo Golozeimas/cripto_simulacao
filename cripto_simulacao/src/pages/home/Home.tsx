@@ -17,10 +17,11 @@ export function Home(){
     
     const [loading, setLoading] = useState(true)
     const [listaDeMoedas, setListaDeMoedas] = useState<CoinProps[]>([])
+    const [limit, setLimit] = useState(10)
 
     useEffect(()=>{ 
         async function buscaDados(){
-            await fetch(`https://rest.coincap.io/v3/assets?limit=10&offset=0&apiKey=${import.meta.env.VITE_COINCAP_API_KEY}`)
+            await fetch(`https://rest.coincap.io/v3/assets?limit=${limit}&offset=0&apiKey=${import.meta.env.VITE_COINCAP_API_KEY}`)
             .then((response)=> {
                 if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`)
                 return response.json()
@@ -37,13 +38,13 @@ export function Home(){
         }
 
         buscaDados()
-    }, [])
+    }, [limit])
 
     const navigate = useNavigate()
 
     const [input, setInput] = useState("")
 
-
+    
 
 
     function formataUSA(price: number){
@@ -75,7 +76,8 @@ export function Home(){
 
     function handleMore(e){
         e.preventDefault();
-        alert("Carregando mais")
+        
+        setLimit(limit + 10)
     }
 
     if(loading){
