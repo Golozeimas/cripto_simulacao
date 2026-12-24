@@ -30,9 +30,11 @@ export function Detail() {
                 return
             }
 
+            const apiKey = import.meta.env.VITE_COINCAP_API_KEY
+
             try {
                 const response = await fetch(
-                    `https://rest.coincap.io/v3/assets/${cripto.trim().toLowerCase()}?apiKey=${import.meta.env.VITE_COINCAP_API_KEY}`
+                    `https://rest.coincap.io/v3/assets/${cripto.trim().toLowerCase()}?apiKey=${apiKey}`
                 )
 
                 if (!response.ok) {

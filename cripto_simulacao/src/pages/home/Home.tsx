@@ -21,7 +21,9 @@ export function Home(){
 
     useEffect(()=>{ 
         async function buscaDados(){
-            await fetch(`https://rest.coincap.io/v3/assets?limit=${limit}&offset=0&apiKey=${import.meta.env.VITE_COINCAP_API_KEY}`)
+            const apiKey = import.meta.env.VITE_COINCAP_API_KEY
+
+            await fetch(`https://rest.coincap.io/v3/assets?limit=${limit}&offset=0&apiKey=${apiKey}`)
             .then((response)=> {
                 if (!response.ok) throw new Error(`Erro HTTP: ${response.status}`)
                 return response.json()

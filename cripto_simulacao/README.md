@@ -1,35 +1,101 @@
-# React + TypeScript + Vite
+# DevCripto
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação web desenvolvida em **React + TypeScript + Vite** para consulta e acompanhamento de cotações de criptomoedas em tempo real utilizando a **API CoinCap v3**.
 
-Currently, two official plugins are available:
+<p align="center">
+  <img src="src/assets/devcripto-logo.png" alt="Logo DevCripto" width="220" />
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades
 
-## React Compiler
+- **Listagem de criptomoedas (`/`)**: tabela responsiva (adaptada em cards no mobile) com ícone, nome, símbolo, valor de mercado, preço em USD, volume em 24h (formato compacto) e variação percentual das últimas 24h com destaque visual para alta e baixa.
+- **Busca direta**: campo de pesquisa para acessar rapidamente a página de detalhes de uma moeda pelo seu identificador (ex.: `bitcoin`, `ethereum`).
+- **Paginação incremental**: botão **Carregar mais** que amplia a lista de 10 em 10 moedas.
+- **Detalhes da moeda (`/detail/:cripto`)**: tela dedicada com badge de ranking, preço atual formatado, valor de mercado, volume 24h, variação 24h e botão para retornar à listagem. Em caso de moeda inválida ou erro na requisição, redireciona automaticamente para a página inicial.
+- **Feedback de carregamento**: telas de loading com spinner animado durante o consumo da API.
+- **Página 404 (`*`)**: tratamento de rotas inexistentes com link de retorno para a home.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tecnologias
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- [React 19](https://react.dev/) + React Compiler (`babel-plugin-react-compiler`)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [React Router DOM](https://reactrouter.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
+- **CSS Modules** (tema escuro e layout responsivo)
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter)
+- [CoinCap API v3](https://coincap.io/)
 
-## Expanding the Oxlint configuration
+## Rotas da aplicação
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+| Rota | Página | Descrição |
+| --- | --- | --- |
+| `/` | `Home` | Lista de criptomoedas, busca e botão "Carregar mais" |
+| `/detail/:cripto` | `Detail` | Detalhes e métricas formatadas de uma moeda específica |
+| `*` | `Erro404` | Página exibida para endereços não encontrados |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Estrutura do projeto
+
+```text
+src/
+├── main.tsx
+├── assets/
+│   └── devcripto-logo.png
+├── components/
+│   ├── Header/
+│   │   ├── Header.tsx
+│   │   └── header.module.css
+│   └── Layout/
+│       └── Layout.tsx
+├── pages/
+│   ├── home/
+│   │   ├── Home.tsx
+│   │   └── home.module.css
+│   ├── detail/
+│   │   ├── Detail.tsx
+│   │   └── detail.module.css
+│   └── error/
+│       ├── Erro404.tsx
+│       └── erro.module.css
+└── routes/
+    └── router.tsx
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Como executar
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) (versão 20+ recomendada)
+- [pnpm](https://pnpm.io/) (ou `npm`)
+
+### Passo a passo
+
+```bash
+# Instalar dependências
+pnpm install
+
+# Criar o arquivo .env e preencher VITE_COINCAP_API_KEY com sua chave da CoinCap
+cp .env.example .env
+
+# Iniciar o servidor de desenvolvimento
+pnpm dev
+```
+
+Depois, abra o endereço exibido no terminal (geralmente `http://localhost:5173`).
+
+## Scripts disponíveis
+
+| Comando | Descrição |
+| --- | --- |
+| `pnpm dev` | Inicia o servidor de desenvolvimento com HMR |
+| `pnpm build` | Executa a checagem de tipos (`tsc -b`) e gera o build de produção (`vite build`) |
+| `pnpm preview` | Pré-visualiza localmente o build gerado |
+| `pnpm lint` | Executa a análise estática de código com `oxlint` |
+
+## Observações sobre a API
+
+Os dados de mercado são consumidos dos endpoints da **CoinCap API v3** (`https://rest.coincap.io/v3/assets` e `https://rest.coincap.io/v3/assets/:id`), e os ícones das moedas são carregados via `assets.coincap.io`.
+
+A chave da API é lida via variável de ambiente `VITE_COINCAP_API_KEY` (definida no arquivo `.env`, que está ignorado no `.gitignore`).
+
+> **Dica:** a API CoinCap possui limite de requisições por minuto (HTTP `429`). Em ambientes de produção, recomenda-se fazer as chamadas através de um backend/proxy para não expor a chave no bundle do navegador.
