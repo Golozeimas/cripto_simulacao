@@ -40,6 +40,7 @@ export function Home(){
         buscaDados()
     }, [limit])
 
+
     const navigate = useNavigate()
 
     const [input, setInput] = useState("")
